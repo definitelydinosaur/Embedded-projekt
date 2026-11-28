@@ -41,7 +41,7 @@ export function Sidebar() {
           </div>
           <span className="status-check">✓</span>
         </div>
-        <p className="sidebar-note">Demo only <span>·</span> no hardware linked</p>
+        <p className="sidebar-note">Live device <span>·</span> hardware connected</p>
         <a className="recent-link" href="#activity">
           <Icon name="activity" />
           <span>Recent activity</span>

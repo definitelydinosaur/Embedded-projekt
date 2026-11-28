@@ -359,7 +359,7 @@ h1 {
 
 .status-overview {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   min-height: 106px;
   margin-bottom: 16px;
   overflow: hidden;
@@ -534,11 +534,75 @@ h1 {
   font-size: 10px;
 }
 
-.servo-actions {
+.passcode-form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  justify-items: center;
+  gap: 12px;
   margin-top: 26px;
+}
+
+.passcode-form > .eyebrow,
+.passcode-form > .button {
+  width: 100%;
+}
+
+.passcode-display {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.passcode-digit {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #aebdb4;
+  border-radius: 50%;
+}
+
+.passcode-digit.is-filled {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.keypad-grid {
+  display: grid;
+  width: 100%;
+  max-width: 270px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.keypad-key {
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fbfdfb;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.keypad-key:hover:not(:disabled) {
+  border-color: #b7cfc0;
+  background: var(--green-soft);
+}
+
+.keypad-key:focus-visible {
+  outline: 3px solid #a9d8bb;
+  outline-offset: 2px;
+}
+
+.keypad-key-utility {
+  color: #627069;
+  font-size: 11px;
+}
+
+.keypad-key:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .button {
@@ -553,6 +617,11 @@ h1 {
 
 .button:active {
   transform: translateY(1px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .button:focus-visible,
@@ -779,6 +848,58 @@ h1 {
 
 .activity-list {
   display: grid;
+  grid-auto-rows: 80px;
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.activity-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.activity-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.activity-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.activity-item-header h3 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity-time {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.activity-details p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .activity-empty {
@@ -829,6 +950,39 @@ h1 {
 .activity-row time {
   margin-left: auto;
   white-space: nowrap;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 18px;
+
+  /* Show approximately 4 events */
+  max-height: 320px;
+
+  /* Allow scrolling for older events */
+  overflow-y: auto;
+
+  /* Smooth scrolling */
+  scroll-behavior: smooth;
+}
+
+/* Optional scrollbar styling */
+.activity-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.activity-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.activity-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.activity-list::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 .page-footer {

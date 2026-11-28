@@ -24,10 +24,9 @@ function StatusItem({ icon, label, value, detail }: StatusItemProps) {
 
 type StatusOverviewProps = {
   position: number;
-  lightsOn: number;
-};
+  };
 
-export function StatusOverview({ position, lightsOn }: StatusOverviewProps) {
+export function StatusOverview({ position }: StatusOverviewProps) {
   return (
     <section className="status-overview" aria-label="Device summary">
       <StatusItem
@@ -41,12 +40,6 @@ export function StatusOverview({ position, lightsOn }: StatusOverviewProps) {
         label="Servo position"
         value={`${position === 0 ? "Closed" : position === 90 ? "Open" : "Moving"} · ${position}°`}
         detail="Servo 01"
-      />
-      <StatusItem
-        icon="bulb"
-        label="Lights on"
-        value={`${lightsOn} of 2`}
-        detail="LED indicators"
       />
     </section>
   );
