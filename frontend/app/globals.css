@@ -28,7 +28,7 @@
 }
 
 html {
-  min-width: 360px;
+  min-width: 320px;
   scroll-behavior: smooth;
 }
 
@@ -1058,12 +1058,22 @@ h1 {
   .side-nav {
     display: flex;
     gap: 5px;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .side-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .nav-link {
+    flex: 0 0 auto;
     min-height: 38px;
     padding: 0 11px;
     font-size: 12px;
+    white-space: nowrap;
   }
 
   .main-content {
@@ -1140,6 +1150,12 @@ h1 {
   .page-footer {
     display: grid;
     gap: 7px;
+  }
+}
+
+@media (max-width: 380px) {
+  .servo-card .card-heading {
+    flex-wrap: wrap;
   }
 }
 
