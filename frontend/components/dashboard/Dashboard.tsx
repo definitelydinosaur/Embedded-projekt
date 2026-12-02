@@ -12,7 +12,7 @@ import { StatusOverview } from "@/components/dashboard/StatusOverview";
 
 const BACKEND_URL =
   process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
-
+console.log("Backend URL:", BACKEND_URL);
 type DoorStatus = "LOCKED" | "UNLOCKED";
 type ManualOverrideStatus = "ENABLED" | "DISABLED" | "UNKNOWN";
 
