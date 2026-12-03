@@ -649,6 +649,70 @@ h1 {
   background: #d8eadf;
 }
 
+.face-unlock {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.face-unlock h3 {
+  margin: 4px 0 6px;
+  color: #1b2721;
+  font-size: 14px;
+  font-weight: 720;
+}
+
+.face-unlock .muted {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.face-camera-toggle,
+.face-camera .button {
+  width: 100%;
+}
+
+.face-camera {
+  display: grid;
+  gap: 10px;
+}
+
+.face-camera video {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  background: #17221c;
+  object-fit: cover;
+}
+
+.face-result {
+  display: grid;
+  gap: 4px;
+  color: #526158;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.face-result p {
+  margin: 0;
+}
+
+.face-result.is-success {
+  color: #125638;
+}
+
+.face-result.is-notice {
+  color: #815d13;
+}
+
+.face-result.is-error {
+  color: #a33a32;
+}
+
 .side-cards {
   display: grid;
   gap: 14px;
